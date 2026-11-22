@@ -4416,6 +4416,17 @@ def test_eval_namespaces() -> None:
     check_states(f, CONFIRMED)
 
 
+@pytest.mark.skipif(
+    sys.version_info < (3, 13), reason="eval() accepts keywords from Python 3.13"
+)
+def test_eval_keyword_namespaces() -> None:
+    def f(i: int) -> int:
+        """post: _ == i + 1"""
+        return eval("i + 1", globals={}, locals={"i": i})
+
+    check_states(f, CONFIRMED)
+
+
 def test_bytes_specific_length() -> None:
     def f(b: bytes) -> int:
         """post: _ != 5"""

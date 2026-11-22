@@ -5089,12 +5089,12 @@ def _dict(arg=_MISSING, **kwargs) -> Union[dict, ShellMutableMap]:
     return newdict
 
 
-def _eval(expr: str, _globals=None, _locals=None) -> object:
+def _eval(expr: str, /, globals=None, locals=None) -> object:
     # This is fragile: consider detecting _crosshair_wrapper(s):
     calling_frame = sys._getframe(1)
-    _globals = calling_frame.f_globals if _globals is None else realize(_globals)
-    _locals = calling_frame.f_locals if _locals is None else realize(_locals)
-    return eval(realize(expr), _globals, _locals)
+    globals = calling_frame.f_globals if globals is None else realize(globals)
+    locals = calling_frame.f_locals if locals is None else realize(locals)
+    return eval(realize(expr), globals, locals)
 
 
 def _compile(*args, **kwargs):

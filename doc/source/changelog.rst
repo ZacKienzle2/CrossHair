@@ -6,7 +6,10 @@ Changelog
 Next Version
 ---------------
 
- * Nothing yet!
+ * ``eval`` now accepts ``globals`` and ``locals`` as keyword arguments, as it
+   does on Python 3.13+. Python 3.14 evaluates annotations this way, so
+   analyzing code that resolves annotations at runtime (such as ``msgspec``
+   decoders) no longer fails with "unexpected keyword argument 'globals'".
 
 
 Version 0.0.114
