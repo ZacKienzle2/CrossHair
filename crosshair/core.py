@@ -1555,7 +1555,7 @@ def explore_paths(
 
     def run_path(space: StateSpace) -> PathOutcome:
         pre_args = gen_args(sig)
-        args = deepcopyext(pre_args, CopyMode.REGULAR, {})
+        args = deepcopyext(pre_args, CopyMode.BEST_EFFORT, {})
         ret: object = None
         user_exc: Optional[BaseException] = None
         user_exc_stack: Optional[StackSummary] = None

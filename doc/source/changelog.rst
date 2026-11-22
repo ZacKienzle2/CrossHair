@@ -15,6 +15,8 @@ Next Version
  * A ``SystemExit`` raised by the code under analysis is now reported like any
    other exception, instead of ending the CrossHair run. (for example, a
    ``main()`` that parses ``sys.argv`` with ``argparse``)
+ * ``crosshair cover`` and ``crosshair search`` no longer crash on arguments
+   that contain objects which cannot be deep-copied, such as locks.
 
 
 Version 0.0.114

@@ -1,6 +1,7 @@
 import functools
 import re
 import textwrap
+import threading
 from dataclasses import dataclass
 from enum import Enum
 from io import StringIO
@@ -73,6 +74,15 @@ def _exits(x: int) -> int:
     return x
 
 
+class HoldsLock:
+    def __init__(self) -> None:
+        self.lock = threading.RLock()
+
+
+def _takes_lock_holder(holder: HoldsLock) -> int:
+    return 1
+
+
 OPTS = DEFAULT_OPTIONS.overlay(max_iterations=10)
 foo = FunctionInfo.from_fn(_foo)
 decorated_foo = FunctionInfo.from_fn(functools.lru_cache()(_foo))
@@ -83,6 +93,7 @@ has_no_successful_paths = FunctionInfo.from_fn(_has_no_successful_paths)
 paint_train = FunctionInfo.from_fn(_paint_train)
 make_caboose = FunctionInfo.from_fn(_make_caboose)
 exits = FunctionInfo.from_fn(_exits)
+takes_lock_holder = FunctionInfo.from_fn(_takes_lock_holder)
 
 
 def test_path_cover_foo() -> None:
@@ -162,3 +173,8 @@ def test_path_cover_pytest_output_imports_return_value_classes() -> None:
 def test_path_cover_system_exit() -> None:
     paths = list(path_cover(exits, OPTS, CoverageType.OPCODE))
     assert SystemExit in [p.exc for p in paths]
+
+
+def test_path_cover_uncopyable_argument() -> None:
+    paths = list(path_cover(takes_lock_holder, OPTS, CoverageType.OPCODE))
+    assert [p.result for p in paths] == ["1"]
