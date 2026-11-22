@@ -17,6 +17,10 @@ Next Version
    ``main()`` that parses ``sys.argv`` with ``argparse``)
  * ``crosshair cover`` and ``crosshair search`` no longer crash on arguments
    that contain objects which cannot be deep-copied, such as locks.
+ * Fixed "wrong parameter order" errors when creating instances of classes
+   whose ``__new__`` and ``__init__`` both take ``*args``, such as
+   ``pathlib.Path`` on Python 3.14. Classes whose ``__new__`` and ``__init__``
+   take the same named parameters no longer lose the first of them.
 
 
 Version 0.0.114

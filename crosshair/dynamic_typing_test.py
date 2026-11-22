@@ -177,6 +177,17 @@ def test_intersect_signatures_basic():
     assert intersection.return_annotation == List[bool]
 
 
+def test_intersect_signatures_var_positional_order():
+    def f1(x, *args):
+        pass
+
+    def f2(x, *args):
+        pass
+
+    intersection = intersect_signatures(signature(f1), signature(f2))
+    assert str(intersection) == "(*args, x)"
+
+
 def test_intersect_signatures_typevars():
     _T = TypeVar("_T")
 

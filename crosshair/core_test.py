@@ -299,6 +299,31 @@ def test_get_constructor_signature_with_new():
     assert params["num"].annotation == int
 
 
+class VarArgsInNewAndInit:
+    def __new__(cls, *args):
+        return super().__new__(cls)
+
+    def __init__(self, *args):
+        pass
+
+
+class NamedArgInNewAndInit:
+    def __new__(cls, num: int):
+        return super().__new__(cls)
+
+    def __init__(self, num: int):
+        pass
+
+
+@pytest.mark.parametrize(
+    "cls,expected",
+    [(VarArgsInNewAndInit, "(*args)"), (NamedArgInNewAndInit, "(*, num: int)")],
+)
+def test_get_constructor_signature_with_new_and_init(cls, expected):
+    signature = get_constructor_signature(cls)
+    assert str(signature) == expected
+
+
 def test_proxy_alone() -> None:
     def f(pokeable: Pokeable) -> None:
         """
