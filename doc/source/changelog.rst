@@ -12,6 +12,9 @@ Next Version
    decoders) no longer fails with "unexpected keyword argument 'globals'".
  * ``crosshair cover --example_output_format=pytest`` now imports the classes
    that appear only in expected return values.
+ * A ``SystemExit`` raised by the code under analysis is now reported like any
+   other exception, instead of ending the CrossHair run. (for example, a
+   ``main()`` that parses ``sys.argv`` with ``argparse``)
 
 
 Version 0.0.114

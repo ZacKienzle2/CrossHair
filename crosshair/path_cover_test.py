@@ -67,6 +67,12 @@ def _make_caboose(length: int) -> Caboose:
     return Caboose(length)
 
 
+def _exits(x: int) -> int:
+    if x == 42:
+        raise SystemExit(2)
+    return x
+
+
 OPTS = DEFAULT_OPTIONS.overlay(max_iterations=10)
 foo = FunctionInfo.from_fn(_foo)
 decorated_foo = FunctionInfo.from_fn(functools.lru_cache()(_foo))
@@ -76,6 +82,7 @@ symbolic_exception_example = FunctionInfo.from_fn(_symbolic_exception_example)
 has_no_successful_paths = FunctionInfo.from_fn(_has_no_successful_paths)
 paint_train = FunctionInfo.from_fn(_paint_train)
 make_caboose = FunctionInfo.from_fn(_make_caboose)
+exits = FunctionInfo.from_fn(_exits)
 
 
 def test_path_cover_foo() -> None:
@@ -150,3 +157,8 @@ def test_path_cover_pytest_output_imports_return_value_classes() -> None:
     paths = list(path_cover(make_caboose, OPTS, CoverageType.OPCODE))
     imports, _lines = output_pytest_paths(_make_caboose, paths)
     assert "from crosshair.path_cover_test import Caboose" in imports
+
+
+def test_path_cover_system_exit() -> None:
+    paths = list(path_cover(exits, OPTS, CoverageType.OPCODE))
+    assert SystemExit in [p.exc for p in paths]

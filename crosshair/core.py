@@ -257,7 +257,7 @@ class ExceptionFilter:
                 # See https://github.com/pschanely/CrossHair/issues/8
                 debug("Proxy intolerace:", exc_value, "at", format_exc())
                 raise CrosshairUnsupported("Detected proxy intolerance")
-            if isinstance(exc_value, (Exception, PreconditionFailed)):
+            if isinstance(exc_value, (Exception, PreconditionFailed, SystemExit)):
                 if isinstance(
                     exc_value,
                     (
