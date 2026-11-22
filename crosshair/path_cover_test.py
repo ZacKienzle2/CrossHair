@@ -58,6 +58,15 @@ def _paint_train(train: Train, color: Train.Color) -> Train:
     return Train(color=color)
 
 
+@dataclass
+class Caboose:
+    length: int
+
+
+def _make_caboose(length: int) -> Caboose:
+    return Caboose(length)
+
+
 OPTS = DEFAULT_OPTIONS.overlay(max_iterations=10)
 foo = FunctionInfo.from_fn(_foo)
 decorated_foo = FunctionInfo.from_fn(functools.lru_cache()(_foo))
@@ -66,6 +75,7 @@ exceptionex = FunctionInfo.from_fn(_exceptionex)
 symbolic_exception_example = FunctionInfo.from_fn(_symbolic_exception_example)
 has_no_successful_paths = FunctionInfo.from_fn(_has_no_successful_paths)
 paint_train = FunctionInfo.from_fn(_paint_train)
+make_caboose = FunctionInfo.from_fn(_make_caboose)
 
 
 def test_path_cover_foo() -> None:
@@ -134,3 +144,9 @@ def test_path_cover_pytest_output() -> None:
         "from crosshair.path_cover_test import _paint_train",
         "from crosshair.path_cover_test import Train",
     }
+
+
+def test_path_cover_pytest_output_imports_return_value_classes() -> None:
+    paths = list(path_cover(make_caboose, OPTS, CoverageType.OPCODE))
+    imports, _lines = output_pytest_paths(_make_caboose, paths)
+    assert "from crosshair.path_cover_test import Caboose" in imports

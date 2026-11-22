@@ -10,6 +10,8 @@ Next Version
    does on Python 3.13+. Python 3.14 evaluates annotations this way, so
    analyzing code that resolves annotations at runtime (such as ``msgspec``
    decoders) no longer fails with "unexpected keyword argument 'globals'".
+ * ``crosshair cover --example_output_format=pytest`` now imports the classes
+   that appear only in expected return values.
 
 
 Version 0.0.114

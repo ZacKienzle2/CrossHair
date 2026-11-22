@@ -569,6 +569,8 @@ class EvalFriendlyReprContext:
                 self.repr_references.add(str_or_ref)
                 return str_or_ref.qualname
             value_str = str_or_ref
+            if value_str.startswith(f"{typ.__qualname__}("):
+                self.repr_references.add(callable_identifier(typ))
             if isinstance(obj, (ATOMIC_IMMUTABLE_TYPES, Enum)):
                 return value_str
             name = f"_ch_efr_{oid}_"
