@@ -26,10 +26,10 @@ from crosshair.tracers import (
 )
 from crosshair.util import (
     ReferencedIdentifier,
+    callable_identifier,
     ch_stack,
     debug,
     format_boundargs,
-    name_of_type,
 )
 
 
@@ -204,12 +204,14 @@ def output_pytest_paths(
             lines.append(f"    assert {exec_fn} == {path.result}")
         else:
             imports.add("import pytest")
+            references.add(callable_identifier(path.exc))
+            exc_name = path.exc.__qualname__
             if path.exc_message is not None:
                 lines.append(
-                    f"    with pytest.raises({name_of_type(path.exc)}, match={repr(re.escape(path.exc_message))}):"
+                    f"    with pytest.raises({exc_name}, match={repr(re.escape(path.exc_message))}):"
                 )
             else:
-                lines.append(f"    with pytest.raises({name_of_type(path.exc)}):")
+                lines.append(f"    with pytest.raises({exc_name}):")
             lines.append(f"        {exec_fn}")
         lines.append("")
         references |= path.references

@@ -74,6 +74,17 @@ def _exits(x: int) -> int:
     return x
 
 
+class Track:
+    class Blocked(Exception):
+        pass
+
+
+def _cross_track(x: int) -> int:
+    if x == 42:
+        raise Track.Blocked
+    return x
+
+
 class HoldsLock:
     def __init__(self) -> None:
         self.lock = threading.RLock()
@@ -93,6 +104,7 @@ has_no_successful_paths = FunctionInfo.from_fn(_has_no_successful_paths)
 paint_train = FunctionInfo.from_fn(_paint_train)
 make_caboose = FunctionInfo.from_fn(_make_caboose)
 exits = FunctionInfo.from_fn(_exits)
+cross_track = FunctionInfo.from_fn(_cross_track)
 takes_lock_holder = FunctionInfo.from_fn(_takes_lock_holder)
 
 
@@ -168,6 +180,13 @@ def test_path_cover_pytest_output_imports_return_value_classes() -> None:
     paths = list(path_cover(make_caboose, OPTS, CoverageType.OPCODE))
     imports, _lines = output_pytest_paths(_make_caboose, paths)
     assert "from crosshair.path_cover_test import Caboose" in imports
+
+
+def test_path_cover_pytest_output_imports_exception_classes() -> None:
+    paths = list(path_cover(cross_track, OPTS, CoverageType.OPCODE))
+    imports, lines = output_pytest_paths(_cross_track, paths)
+    assert "    with pytest.raises(Track.Blocked):" in lines
+    assert "from crosshair.path_cover_test import Track" in imports
 
 
 def test_path_cover_system_exit() -> None:

@@ -11,7 +11,8 @@ Next Version
    analyzing code that resolves annotations at runtime (such as ``msgspec``
    decoders) no longer fails with "unexpected keyword argument 'globals'".
  * ``crosshair cover --example_output_format=pytest`` now imports the classes
-   that appear only in expected return values.
+   that appear only in expected return values, and the exception classes
+   that the generated ``pytest.raises`` checks name.
  * A ``SystemExit`` raised by the code under analysis is now reported like any
    other exception, instead of ending the CrossHair run. (for example, a
    ``main()`` that parses ``sys.argv`` with ``argparse``)
