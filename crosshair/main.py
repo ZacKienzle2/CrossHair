@@ -777,6 +777,14 @@ def cover(
         if pair is None:
             continue
         fn = pair[0]
+        if (
+            example_output_format == ExampleOutputFormat.PYTEST
+            and "<locals>" in fn.__qualname__
+        ):
+            # A test module cannot name a function defined inside another one,
+            # such as the __annotate__ that TypedDict classes store on Python 3.14.
+            debug("Skipping", fn.__qualname__, "which a test cannot reference")
+            continue
 
         paths = path_cover(
             ctxfn,

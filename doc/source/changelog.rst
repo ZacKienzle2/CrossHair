@@ -22,6 +22,10 @@ Next Version
    whose ``__new__`` and ``__init__`` both take ``*args``, such as
    ``pathlib.Path`` on Python 3.14. Classes whose ``__new__`` and ``__init__``
    take the same named parameters no longer lose the first of them.
+ * ``crosshair cover --example_output_format=pytest`` now skips functions that
+   a test module cannot name, such as the ``__annotate__`` function that a
+   ``TypedDict`` class stores on Python 3.14, instead of writing a test whose
+   name contains ``<locals>``.
 
 
 Version 0.0.114

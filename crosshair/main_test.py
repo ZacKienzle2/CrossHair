@@ -534,6 +534,34 @@ def test_cover(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     assert capsys.readouterr().out == '{"x": 0}\n'
 
 
+@pytest.mark.skipif(
+    sys.version_info < (3, 14), reason="TypedDict holds __annotate__ from 3.14"
+)
+def test_cover_pytest_skips_functions_tests_cannot_name(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    simplefs(
+        tmp_path,
+        {
+            "foo.py": """
+from typing import TypedDict
+
+class Point(TypedDict):
+    x: int
+
+def first(point: Point) -> int:
+    return point["x"]
+"""
+        },
+    )
+    with add_to_pypath(str(tmp_path)):
+        args = ["cover", "foo", "--example_output_format=pytest"]
+        assert unwalled_main(args) == 0
+    out = capsys.readouterr().out
+    compile(out, "test_foo.py", "exec")
+    assert "def test_first(" in out
+
+
 def test_search(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     simplefs(tmp_path, SIMPLE_FOO)
     with add_to_pypath(str(tmp_path)):
